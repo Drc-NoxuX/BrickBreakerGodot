@@ -7,3 +7,4 @@
 [node name="Camera2D" type="Camera2D" parent="." unique_id=570214564]
 
 [node name="Paddle" parent="." unique_id=735187712 instance=ExtResource("1_jjgbg")]
+position = Vector2(0, 283)
