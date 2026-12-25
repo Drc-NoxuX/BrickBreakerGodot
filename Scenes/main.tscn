@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dpn6kye8yp2l6" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ch2wck3iwsmb8" path="res://Scenes/ball.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://c5sxftg7w6p0c" path="res://Scenes/wall.tscn" id="3_8gbba"]
 
 [node name="Node2D" type="Node2D" unique_id=797138471]
 
@@ -9,7 +10,26 @@
 
 [node name="Paddle" parent="." unique_id=735187712 node_paths=PackedStringArray("camera") instance=ExtResource("1_jjgbg")]
 position = Vector2(0, 283)
+collision_layer = 2
 camera = NodePath("../Camera2D")
 
 [node name="Ball" parent="." unique_id=659020076 instance=ExtResource("2_bo1nx")]
 position = Vector2(0, 183)
+collision_mask = 14
+
+[node name="Walls" type="Node" parent="." unique_id=869809626]
+
+[node name="UpperWall" parent="Walls" unique_id=2013683526 instance=ExtResource("3_8gbba")]
+position = Vector2(0, -336)
+rotation = -0.00073119416
+collision_layer = 4
+
+[node name="LeftWall" parent="Walls" unique_id=1085564115 instance=ExtResource("3_8gbba")]
+position = Vector2(-587, -191)
+rotation = 1.5707964
+collision_layer = 4
+
+[node name="RightWall" parent="Walls" unique_id=548866317 instance=ExtResource("3_8gbba")]
+position = Vector2(587, -191)
+rotation = 1.5707964
+collision_layer = 4
