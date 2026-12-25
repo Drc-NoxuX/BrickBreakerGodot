@@ -21,4 +21,7 @@ func startBall() :
 	velocity = Vector2(randf_range(-1,1), randf_range(-1,1)).normalized() * ball_speed
 	
 func _physics_process(delta: float) -> void:
-	move_and_collide(velocity * ball_speed * delta)
+	var collision = move_and_collide(velocity * ball_speed * delta)
+	if !collision:
+		return
+	velocity = velocity.bounce(collision.get_normal())
