@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dpn6kye8yp2l6"]
+
+[ext_resource type="Texture2D" uid="uid://jt7wfx28d6cu" path="res://Assets/48-Breakout-Tiles.png" id="1_nxw3c"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxw3c"]
+radius = 68.4769
+height = 487.75143
+
+[node name="Paddle" type="RigidBody2D" unique_id=735187712]
+gravity_scale = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1862957057]
+texture = ExtResource("1_nxw3c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502275777]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_nxw3c")

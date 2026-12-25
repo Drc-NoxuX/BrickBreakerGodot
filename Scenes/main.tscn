@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://fjxw1egg3uom"]
+
+[ext_resource type="PackedScene" uid="uid://dpn6kye8yp2l6" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
+
+[node name="Node2D" type="Node2D" unique_id=797138471]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=570214564]
+
+[node name="Paddle" parent="." unique_id=735187712 instance=ExtResource("1_jjgbg")]
