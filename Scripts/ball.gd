@@ -1,0 +1,24 @@
+extends CharacterBody2D
+
+class_name Ball
+const VELOCITY_LIMIT = 40
+
+@export var ball_speed = 20
+
+var speedUpFactor = 1.05
+var startPosition : Vector2
+
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+
+func _ready() -> void:
+	startPosition = position
+	
+func startBall() :
+	position = startPosition
+	randomize()
+	
+	#Make the ball move upward
+	velocity = Vector2(randf_range(-1,1), randf_range(-1,1)).normalized() * ball_speed
+	
+func _physics_process(delta: float) -> void:
+	move_and_collide(velocity * ball_speed * delta)

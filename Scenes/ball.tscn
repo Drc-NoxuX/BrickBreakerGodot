@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ch2wck3iwsmb8"]
+
+[ext_resource type="Texture2D" uid="uid://bxrjkvf7u6sys" path="res://Assets/58-Breakout-Tiles.png" id="1_d60mj"]
+[ext_resource type="Script" uid="uid://ddvrgu7odmery" path="res://Scripts/ball.gd" id="1_ij5cq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h4wge"]
+radius = 16.03122
+
+[node name="Ball" type="CharacterBody2D" unique_id=659020076]
+motion_mode = 1
+script = ExtResource("1_ij5cq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1903258617]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_d60mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038872139]
+shape = SubResource("CircleShape2D_h4wge")

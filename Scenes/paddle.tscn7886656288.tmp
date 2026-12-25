@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dpn6kye8yp2l6"]
+
+[ext_resource type="Script" uid="uid://d2phkm3mypi5x" path="res://Scripts/paddleMovement.gd" id="1_krcey"]
+[ext_resource type="Texture2D" uid="uid://jt7wfx28d6cu" path="res://Assets/48-Breakout-Tiles.png" id="1_nxw3c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_krcey"]
+size = Vector2(245, 37)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1124854506]
+script = ExtResource("1_krcey")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1862957057]
+scale = Vector2(0.5, 0.25)
+texture = ExtResource("1_nxw3c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502275777]
+position = Vector2(2.5, 1.5)
+shape = SubResource("RectangleShape2D_krcey")
