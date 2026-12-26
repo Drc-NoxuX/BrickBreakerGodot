@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://b0lfuaalyl0ep"]
+
+[ext_resource type="Texture2D" uid="uid://dl5qxtl0srjmp" path="res://Assets/You_Lose/Window.png" id="1_jxero"]
+[ext_resource type="Script" uid="uid://qviy3ddua8go" path="res://Scripts/ui.gd" id="1_smcll"]
+[ext_resource type="Texture2D" uid="uid://6tx8ahyiudr6" path="res://Assets/You_Lose/Header.png" id="2_qdvrb"]
+[ext_resource type="Texture2D" uid="uid://m1xxunq7qi5a" path="res://Assets/You_Lose/Replay_BTN.png" id="3_nf4gj"]
+[ext_resource type="Texture2D" uid="uid://gc6sr708oadu" path="res://Assets/Menu_BTN.png" id="4_m78vo"]
+[ext_resource type="Texture2D" uid="uid://dd2843g3itdb6" path="res://Assets/Info_BTN.png" id="5_smcll"]
+[ext_resource type="Texture2D" uid="uid://dyayv740p2m4x" path="res://Assets/Sound_BTN.png" id="6_ryf15"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjvhh"]
+texture = ExtResource("1_jxero")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8otyd"]
+texture = ExtResource("2_qdvrb")
+
+[node name="UI" type="CanvasLayer" unique_id=888177610]
+script = ExtResource("1_smcll")
+
+[node name="LostGameContainer" type="CenterContainer" parent="." unique_id=72789010]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="LostGameContainer" unique_id=1469108531]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jjvhh")
+
+[node name="Panel" type="Panel" parent="LostGameContainer/Panel" unique_id=942442897]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 7.0
+offset_right = 271.0
+offset_bottom = 37.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8otyd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LostGameContainer/Panel" unique_id=2019047379]
+custom_minimum_size = Vector2(250, 250)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -253.0
+offset_right = 125.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Score" type="Label" parent="LostGameContainer/Panel/VBoxContainer" unique_id=321051901]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Score"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LostGameContainer/Panel/VBoxContainer" unique_id=1369196448]
+custom_minimum_size = Vector2(200, 50)
+propagate_maximum_size = false
+layout_mode = 2
+alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=552708597]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("3_nf4gj")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="HomeButton" type="TextureButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=1227564274]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("4_m78vo")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="LinkButton" type="TextureButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=2132578638]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("5_smcll")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="SoundButton" type="TextureButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=942825825]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("6_ryf15")
+ignore_texture_size = true
+stretch_mode = 4
+
+[connection signal="pressed" from="LostGameContainer/Panel/VBoxContainer/HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

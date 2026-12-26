@@ -9,10 +9,15 @@ var halfWidth : float
 var hasBallStarted = false
 @onready var ball = $"../Ball" as Ball
 
+@export var deathZone : DeathZone
+var canMove = false
+
 func _ready():
 	#Set the camera area
 	cameraRect = camera.get_viewport_rect()
 	halfWidth = collShape2D.shape.get_rect().size.x / 2 * scale.x
+	deathZone.game_lost.connect(on_game_lost)
+	canMove = true
 
 func _process(delta: float) -> void:
 	#Set the border of the camera
@@ -27,12 +32,17 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	#Make the paddle follow the mouse cursor on X axes
-	var vel : float = (get_global_mouse_position().x - global_position.x)*10
-	velocity.x = vel
-	move_and_slide()
+	if canMove:
+		var vel : float = (get_global_mouse_position().x - global_position.x)*10
+		velocity.x = vel
+		move_and_slide()
 
 func _input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if !hasBallStarted :
 			ball.startBall()
 			hasBallStarted = true
+
+func on_game_lost():
+	if canMove:
+		canMove = false

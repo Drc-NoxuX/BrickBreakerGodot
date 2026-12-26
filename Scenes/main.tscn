@@ -3,19 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://dpn6kye8yp2l6" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ch2wck3iwsmb8" path="res://Scenes/ball.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://c5sxftg7w6p0c" path="res://Scenes/wall.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://cvei5qg25hjid" path="res://Scenes/death_zone.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://b0lfuaalyl0ep" path="res://Scenes/ui.tscn" id="5_kry3j"]
 
 [node name="Node2D" type="Node2D" unique_id=797138471]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=570214564]
 
-[node name="Paddle" parent="." unique_id=735187712 node_paths=PackedStringArray("camera") instance=ExtResource("1_jjgbg")]
+[node name="Paddle" parent="." unique_id=735187712 node_paths=PackedStringArray("camera", "deathZone") instance=ExtResource("1_jjgbg")]
 position = Vector2(0, 283)
-collision_layer = 2
 camera = NodePath("../Camera2D")
+deathZone = NodePath("../DeathZone")
 
-[node name="Ball" parent="." unique_id=659020076 instance=ExtResource("2_bo1nx")]
+[node name="Ball" parent="." unique_id=659020076 node_paths=PackedStringArray("deathZone") instance=ExtResource("2_bo1nx")]
 position = Vector2(0, 183)
 collision_mask = 14
+deathZone = NodePath("../DeathZone")
 
 [node name="Walls" type="Node" parent="." unique_id=869809626]
 
@@ -33,3 +36,9 @@ collision_layer = 4
 position = Vector2(587, -191)
 rotation = 1.5707964
 collision_layer = 4
+
+[node name="DeathZone" parent="." unique_id=768741200 node_paths=PackedStringArray("ui") instance=ExtResource("4_jjvhh")]
+position = Vector2(-5, 341)
+ui = NodePath("UI")
+
+[node name="UI" parent="DeathZone" unique_id=888177610 instance=ExtResource("5_kry3j")]

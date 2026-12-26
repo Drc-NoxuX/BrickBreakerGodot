@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://x3c8gkhw3htw"
-path="res://.godot/imported/07-Breakout-Tiles.png-afc970c1c6d9c2b4cb202a60466b1726.ctex"
+path="res://.godot/imported/07-Breakout-Tiles.png-77ef2705fe97c0ee7790646bafe19908.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/07-Breakout-Tiles.png"
-dest_files=["res://.godot/imported/07-Breakout-Tiles.png-afc970c1c6d9c2b4cb202a60466b1726.ctex"]
+source_file="res://Assets/Bricks/07-Breakout-Tiles.png"
+dest_files=["res://.godot/imported/07-Breakout-Tiles.png-77ef2705fe97c0ee7790646bafe19908.ctex"]
 
 [params]
 
