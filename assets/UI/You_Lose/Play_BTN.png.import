@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2bnx0lhc10ws"
-path="res://.godot/imported/Play_BTN.png-57a5c8ca7c9e34666c8bc2285e7dcd0d.ctex"
+path="res://.godot/imported/Play_BTN.png-375b23131f828998a80051f6115b1395.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/You_Lose/Play_BTN.png"
-dest_files=["res://.godot/imported/Play_BTN.png-57a5c8ca7c9e34666c8bc2285e7dcd0d.ctex"]
+source_file="res://Assets/UI/You_Lose/Play_BTN.png"
+dest_files=["res://.godot/imported/Play_BTN.png-375b23131f828998a80051f6115b1395.ctex"]
 
 [params]
 

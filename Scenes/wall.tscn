@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5sxftg7w6p0c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4wge"]
-size = Vector2(1164, 20)
+size = Vector2(1920, 20)
 
 [node name="Wall" type="RigidBody2D" unique_id=2013683526]
 freeze = true

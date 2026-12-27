@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://b0lfuaalyl0ep"]
 
-[ext_resource type="Texture2D" uid="uid://dl5qxtl0srjmp" path="res://Assets/You_Lose/Window.png" id="1_jxero"]
+[ext_resource type="Texture2D" uid="uid://dl5qxtl0srjmp" path="res://Assets/UI/You_Lose/Window.png" id="1_jxero"]
 [ext_resource type="Script" uid="uid://qviy3ddua8go" path="res://Scripts/ui.gd" id="1_smcll"]
-[ext_resource type="Texture2D" uid="uid://6tx8ahyiudr6" path="res://Assets/You_Lose/Header.png" id="2_qdvrb"]
-[ext_resource type="Texture2D" uid="uid://m1xxunq7qi5a" path="res://Assets/You_Lose/Replay_BTN.png" id="3_nf4gj"]
-[ext_resource type="Texture2D" uid="uid://gc6sr708oadu" path="res://Assets/Menu_BTN.png" id="4_m78vo"]
-[ext_resource type="Texture2D" uid="uid://dd2843g3itdb6" path="res://Assets/Info_BTN.png" id="5_smcll"]
-[ext_resource type="Texture2D" uid="uid://dyayv740p2m4x" path="res://Assets/Sound_BTN.png" id="6_ryf15"]
+[ext_resource type="Texture2D" uid="uid://6tx8ahyiudr6" path="res://Assets/UI/You_Lose/Header.png" id="2_qdvrb"]
+[ext_resource type="Texture2D" uid="uid://m1xxunq7qi5a" path="res://Assets/UI/You_Lose/Replay_BTN.png" id="3_nf4gj"]
+[ext_resource type="Texture2D" uid="uid://gc6sr708oadu" path="res://Assets/UI/Menu_BTN.png" id="4_m78vo"]
+[ext_resource type="Texture2D" uid="uid://dd2843g3itdb6" path="res://Assets/UI/Info_BTN.png" id="5_smcll"]
+[ext_resource type="Texture2D" uid="uid://dyayv740p2m4x" path="res://Assets/UI/Sound_BTN.png" id="6_ryf15"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjvhh"]
 texture = ExtResource("1_jxero")

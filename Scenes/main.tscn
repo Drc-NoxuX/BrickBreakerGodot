@@ -5,40 +5,50 @@
 [ext_resource type="PackedScene" uid="uid://c5sxftg7w6p0c" path="res://Scenes/wall.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://cvei5qg25hjid" path="res://Scenes/death_zone.tscn" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://b0lfuaalyl0ep" path="res://Scenes/ui.tscn" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://wr38i06fvk3" path="res://Scripts/brick_spawner.gd" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bxgitqwn8awd" path="res://Scenes/brick.tscn" id="7_6bp64"]
 
 [node name="Node2D" type="Node2D" unique_id=797138471]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=570214564]
 
 [node name="Paddle" parent="." unique_id=735187712 node_paths=PackedStringArray("camera", "deathZone") instance=ExtResource("1_jjgbg")]
-position = Vector2(0, 283)
+position = Vector2(0, 441)
 camera = NodePath("../Camera2D")
 deathZone = NodePath("../DeathZone")
 
 [node name="Ball" parent="." unique_id=659020076 node_paths=PackedStringArray("deathZone") instance=ExtResource("2_bo1nx")]
-position = Vector2(0, 183)
+position = Vector2(0, 323)
 collision_mask = 14
 deathZone = NodePath("../DeathZone")
 
 [node name="Walls" type="Node" parent="." unique_id=869809626]
 
 [node name="UpperWall" parent="Walls" unique_id=2013683526 instance=ExtResource("3_8gbba")]
-position = Vector2(0, -336)
+position = Vector2(-6, -551)
 rotation = -0.00073119416
 collision_layer = 4
 
 [node name="LeftWall" parent="Walls" unique_id=1085564115 instance=ExtResource("3_8gbba")]
-position = Vector2(-587, -191)
+position = Vector2(-956, 2)
 rotation = 1.5707964
 collision_layer = 4
 
 [node name="RightWall" parent="Walls" unique_id=548866317 instance=ExtResource("3_8gbba")]
-position = Vector2(587, -191)
+position = Vector2(956, -2)
 rotation = 1.5707964
 collision_layer = 4
 
 [node name="DeathZone" parent="." unique_id=768741200 node_paths=PackedStringArray("ui") instance=ExtResource("4_jjvhh")]
-position = Vector2(-5, 341)
+position = Vector2(6, 551)
 ui = NodePath("UI")
 
 [node name="UI" parent="DeathZone" unique_id=888177610 instance=ExtResource("5_kry3j")]
+
+[node name="BrickSpawner" type="Node" parent="." unique_id=909626875 node_paths=PackedStringArray("spawnStart")]
+script = ExtResource("6_21xkr")
+brickScene = ExtResource("7_6bp64")
+spawnStart = NodePath("../Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=702006447]
+position = Vector2(-6, -500)

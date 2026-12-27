@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bxgitqwn8awd"]
+
+[ext_resource type="Script" uid="uid://iq1c8qghb1dn" path="res://Scripts/brick.gd" id="1_hqb1c"]
+[ext_resource type="Texture2D" uid="uid://duvx54s55bkvs" path="res://Assets/Bricks/09-Breakout-Tiles.png" id="1_lvh1d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4wge"]
+size = Vector2(98, 33)
+
+[node name="Brick" type="RigidBody2D" unique_id=18942251]
+collision_layer = 8
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+script = ExtResource("1_hqb1c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=477093061]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_lvh1d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=78424138]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_h4wge")

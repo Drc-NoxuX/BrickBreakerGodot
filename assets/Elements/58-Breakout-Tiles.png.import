@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jt7wfx28d6cu"
-path="res://.godot/imported/48-Breakout-Tiles.png-6974083797377ebdb284324653cb9ab4.ctex"
+uid="uid://bxrjkvf7u6sys"
+path="res://.godot/imported/58-Breakout-Tiles.png-bc7b2c631bfa9fdc696d81e1bcc32bca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/48-Breakout-Tiles.png"
-dest_files=["res://.godot/imported/48-Breakout-Tiles.png-6974083797377ebdb284324653cb9ab4.ctex"]
+source_file="res://Assets/Elements/58-Breakout-Tiles.png"
+dest_files=["res://.godot/imported/58-Breakout-Tiles.png-bc7b2c631bfa9fdc696d81e1bcc32bca.ctex"]
 
 [params]
 

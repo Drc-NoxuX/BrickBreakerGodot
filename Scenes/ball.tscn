@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch2wck3iwsmb8"]
 
-[ext_resource type="Texture2D" uid="uid://bxrjkvf7u6sys" path="res://Assets/58-Breakout-Tiles.png" id="1_d60mj"]
+[ext_resource type="Texture2D" uid="uid://bxrjkvf7u6sys" path="res://Assets/Elements/58-Breakout-Tiles.png" id="1_d60mj"]
 [ext_resource type="Script" uid="uid://ddvrgu7odmery" path="res://Scripts/ball.gd" id="1_ij5cq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h4wge"]

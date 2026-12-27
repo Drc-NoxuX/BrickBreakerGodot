@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dl5qxtl0srjmp"
-path="res://.godot/imported/Window.png-44335e4badb244dd86fb4f5367eddc6b.ctex"
+uid="uid://b6y2kgvw3pv8l"
+path="res://.godot/imported/Close_BTN.png-08c3e33ea743b07c76c5bae59e507373.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/You_Lose/Window.png"
-dest_files=["res://.godot/imported/Window.png-44335e4badb244dd86fb4f5367eddc6b.ctex"]
+source_file="res://Assets/UI/You_Lose/Close_BTN.png"
+dest_files=["res://.godot/imported/Close_BTN.png-08c3e33ea743b07c76c5bae59e507373.ctex"]
 
 [params]
 

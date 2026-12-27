@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d8yy66lbcb2h"
-path="res://.godot/imported/Star_02.png-e3298a2774c5413711553972a22ea06e.ctex"
+uid="uid://k50045hjyovp"
+path="res://.godot/imported/Score.png-a55535918a5391c610c93c6ef1883eca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/You_Lose/Star_02.png"
-dest_files=["res://.godot/imported/Star_02.png-e3298a2774c5413711553972a22ea06e.ctex"]
+source_file="res://Assets/UI/You_Lose/Score.png"
+dest_files=["res://.godot/imported/Score.png-a55535918a5391c610c93c6ef1883eca.ctex"]
 
 [params]
 

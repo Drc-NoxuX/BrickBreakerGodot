@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6tx8ahyiudr6"
-path="res://.godot/imported/Header.png-291bc349d417e4d4d384d70527f15124.ctex"
+uid="uid://d8yy66lbcb2h"
+path="res://.godot/imported/Star_02.png-0983162b06e874a8badc99b9b5e83de3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/You_Lose/Header.png"
-dest_files=["res://.godot/imported/Header.png-291bc349d417e4d4d384d70527f15124.ctex"]
+source_file="res://Assets/UI/You_Lose/Star_02.png"
+dest_files=["res://.godot/imported/Star_02.png-0983162b06e874a8badc99b9b5e83de3.ctex"]
 
 [params]
 

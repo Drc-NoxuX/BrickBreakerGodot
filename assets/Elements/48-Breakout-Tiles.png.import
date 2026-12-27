@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k50045hjyovp"
-path="res://.godot/imported/Score.png-9a3f1a896adbdb8d99eb7e383066b8ac.ctex"
+uid="uid://jt7wfx28d6cu"
+path="res://.godot/imported/48-Breakout-Tiles.png-a90cd5e6a9531c5e70fd0c7376fce115.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/You_Lose/Score.png"
-dest_files=["res://.godot/imported/Score.png-9a3f1a896adbdb8d99eb7e383066b8ac.ctex"]
+source_file="res://Assets/Elements/48-Breakout-Tiles.png"
+dest_files=["res://.godot/imported/48-Breakout-Tiles.png-a90cd5e6a9531c5e70fd0c7376fce115.ctex"]
 
 [params]
 

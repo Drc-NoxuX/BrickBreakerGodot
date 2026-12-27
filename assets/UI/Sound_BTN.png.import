@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m1xxunq7qi5a"
-path="res://.godot/imported/Replay_BTN.png-bb0ba13f9ab797cf60a28baf87af406b.ctex"
+uid="uid://dyayv740p2m4x"
+path="res://.godot/imported/Sound_BTN.png-5412f6c4cb58ed07db0614d1ce90f1df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/You_Lose/Replay_BTN.png"
-dest_files=["res://.godot/imported/Replay_BTN.png-bb0ba13f9ab797cf60a28baf87af406b.ctex"]
+source_file="res://Assets/UI/Sound_BTN.png"
+dest_files=["res://.godot/imported/Sound_BTN.png-5412f6c4cb58ed07db0614d1ce90f1df.ctex"]
 
 [params]
 

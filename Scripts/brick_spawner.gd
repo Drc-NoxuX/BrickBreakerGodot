@@ -1,0 +1,44 @@
+extends Node
+
+class_name BrickSpawner
+
+const COLUMNS = 18
+const ROWS = 15
+
+@onready var ball: Ball = $"../Ball"
+
+@export var brickScene : PackedScene
+@export var spawnStart : Marker2D
+
+var margin : Vector2 = Vector2(8,8)
+var brickCount = 0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	spawn()
+
+func spawn():
+	var testBrick = brickScene.instantiate() as Brick
+	add_child(testBrick)
+	var brickSize = testBrick.getSize()
+	var spritesLength = testBrick.getSpritesLength()
+	testBrick.queue_free()
+	
+	var rowWidth = brickSize.x * COLUMNS + margin.x * (COLUMNS -1)
+	var spawnPositionX = (-rowWidth + brickSize.x)/2
+	var spawnPositionY = spawnStart.position.y
+	
+	for i in ROWS :
+		for j in COLUMNS :
+			var brick = brickScene.instantiate() as Brick
+			var x = spawnPositionX + j*(margin.x + brickSize.x)
+			var y = spawnPositionY + i*(margin.y + brickSize.y)
+			brick.set_position(Vector2(x,y))
+			add_child(brick)
+			brick.set_level(randi_range(1, spritesLength))
+			brick.brick_destroyed.connect(on_brick_destroyed)
+
+func on_brick_destroyed():
+	brickCount -= 1
+	if brickCount == 0:
+		ball.reset_ball()
