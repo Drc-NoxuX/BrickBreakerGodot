@@ -2,7 +2,6 @@ extends CharacterBody2D
 
 class_name Ball
 const VELOCITY_LIMIT = 800
-const MAX_ANGLE = 60
 
 @export var ballSpeed : float = 400.0
 
@@ -33,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	if !collision:
 		return
 	var collider = collision.get_collider()
-	if collider is Paddle :
+	if collider is Paddle or collider is Brick:
 		ball_collision(collider)
 	else :
 		velocity = velocity.bounce(collision.get_normal())
