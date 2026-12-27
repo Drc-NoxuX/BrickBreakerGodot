@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+class_name Paddle
+
 var cameraRect : Rect2
 var halfWidth : float
 
@@ -18,6 +20,9 @@ func _ready():
 	halfWidth = collShape2D.shape.get_rect().size.x / 2 * scale.x
 	deathZone.game_lost.connect(on_game_lost)
 	canMove = true
+
+func getWidth():
+	return collShape2D.shape.get_rect().size.x
 
 func _process(delta: float) -> void:
 	#Set the border of the camera

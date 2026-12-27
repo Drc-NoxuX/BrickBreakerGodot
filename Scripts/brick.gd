@@ -24,6 +24,9 @@ var sprites : Array[Texture2D] = [
 func getSize():
 	return sprite2d.get_rect().size * sprite2d.scale.abs()
 
+func getWidth():
+	return collisionShape2d.shape.get_rect().size.x
+
 func getSpritesLength():
 	return sprites.size()
 

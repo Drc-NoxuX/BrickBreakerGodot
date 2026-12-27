@@ -20,6 +20,7 @@ deathZone = NodePath("../DeathZone")
 [node name="Ball" parent="." unique_id=659020076 node_paths=PackedStringArray("deathZone") instance=ExtResource("2_bo1nx")]
 position = Vector2(0, 323)
 collision_mask = 14
+ballSpeed = null
 deathZone = NodePath("../DeathZone")
 
 [node name="Walls" type="Node" parent="." unique_id=869809626]
