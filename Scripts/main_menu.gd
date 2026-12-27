@@ -1,5 +1,8 @@
 extends Control
 
+@onready var background_music: AudioStreamPlayer = $AudioManager/BackgroundMusic
+@export var soundButton : SoundButton
+
 func _on_start_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
 

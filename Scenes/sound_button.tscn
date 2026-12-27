@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://drft7x2u813w7"]
+
+[ext_resource type="Script" uid="uid://66rjacnvdwc0" path="res://Scripts/sound_button.gd" id="1_d5l72"]
+[ext_resource type="Texture2D" uid="uid://dyayv740p2m4x" path="res://Assets/UI/Sound_BTN_active.png" id="2_hk8eh"]
+[ext_resource type="Texture2D" uid="uid://c5sm71inpfrd0" path="res://Assets/UI/Sound_BTN.png" id="3_x0a1n"]
+
+[node name="SoundButton" type="TextureButton" unique_id=902836750]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("1_d5l72")
+soundEnable = ExtResource("2_hk8eh")
+soundUnable = ExtResource("3_x0a1n")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

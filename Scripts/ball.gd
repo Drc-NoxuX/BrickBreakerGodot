@@ -16,6 +16,8 @@ var startPosition : Vector2
 var lastCollId
 var shouldUpgradeSpeed = false
 
+signal ball_collide
+
 func _ready() -> void:
 	startPosition = position
 	deathZone.game_lost.connect(on_game_lost)
@@ -38,6 +40,7 @@ func _physics_process(delta: float) -> void:
 	
 	if collider is Brick:
 		collider.decreaseLevel()
+	ball_collide.emit()
 
 func ball_collision(collider):
 	var velocityXY = velocity.length()

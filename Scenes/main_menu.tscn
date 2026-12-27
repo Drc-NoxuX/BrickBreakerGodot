@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cqv5tidf200op" path="res://Assets/UI/brickbreaker.png" id="1_28flt"]
 [ext_resource type="Script" uid="uid://d06tmcyo6gg8i" path="res://Scripts/main_menu.gd" id="1_48xlc"]
+[ext_resource type="AudioStream" uid="uid://cne0b5hgkw56h" path="res://Assets/Sounds/tinytunatunes_cozyexploration_crystalmountain_104bpm_novinyl.wav" id="3_1ehe0"]
+[ext_resource type="PackedScene" uid="uid://drft7x2u813w7" path="res://Scenes/sound_button.tscn" id="3_ce3w2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h4wge"]
 texture = ExtResource("1_28flt")
@@ -138,17 +140,17 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8otyd")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1672690408]
-custom_minimum_size = Vector2(450, 450)
+custom_minimum_size = Vector2(450, 500)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -67.0
-offset_right = 45.0
-offset_bottom = 67.0
+offset_left = -225.0
+offset_top = -220.0
+offset_right = 225.0
+offset_bottom = 280.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 9
@@ -193,6 +195,10 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_opfnp")
 text = "Exit
 "
 expand_icon = true
+
+[node name="SoundButton" parent="VBoxContainer" unique_id=902836750 instance=ExtResource("3_ce3w2")]
+layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="Label" type="Label" parent="." unique_id=2080984202]
 layout_mode = 1
@@ -248,6 +254,14 @@ theme_override_font_sizes/font_size = 20
 text = "And I'm clearly not an UI designer guys"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioManager" type="Node" parent="." unique_id=1808270437]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="AudioManager" unique_id=87965111]
+stream = ExtResource("3_1ehe0")
+volume_db = -20.0
+autoplay = true
+bus = &"BackgroundMusic"
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Credit" to="." method="_on_credit_pressed"]

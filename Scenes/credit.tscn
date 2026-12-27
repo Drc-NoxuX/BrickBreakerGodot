@@ -44,17 +44,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -582.49994
-offset_top = -84.0
-offset_right = 582.49994
-offset_bottom = 84.0
+offset_left = -653.0
+offset_top = -119.0
+offset_right = 840.5
+offset_bottom = 133.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Still not an UI designer but those people deserves credit
 
 UI : https://craftpix.net/freebies/free-space-shooter-game-gui/
-Game : https://jamiecross.itch.io/breakout-brick-breaker-game-tile-set-free"
+Game : https://jamiecross.itch.io/breakout-brick-breaker-game-tile-set-free
+Music : https://tinytunatunes.itch.io/free-upbeat-cozy-indie-game-music-for-exploration-1-track-5-vibes"
 fit_content = true
 
 [node name="Home" type="Button" parent="." unique_id=128097950]

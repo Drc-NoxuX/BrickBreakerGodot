@@ -13,7 +13,13 @@ config_version=5
 config/name="BrickBreaker"
 run/main_scene="uid://by8w0hwflqt6p"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/image="uid://cs05aqgkj4cry"
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://cqf74qb63vrac"
 
 [display]
 
@@ -33,6 +39,10 @@ right={
 "events": []
 }
 
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
 [layer_names]
 
 2d_physics/layer_1="ball"
@@ -49,3 +59,4 @@ right={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

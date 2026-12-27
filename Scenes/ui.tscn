@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dv6sgyr4hn6q0" path="res://Assets/UI/You_Win/Header.png" id="3_ryf15"]
 [ext_resource type="Texture2D" uid="uid://gc6sr708oadu" path="res://Assets/UI/Menu_BTN.png" id="4_m78vo"]
 [ext_resource type="Texture2D" uid="uid://dd2843g3itdb6" path="res://Assets/UI/Info_BTN.png" id="5_smcll"]
-[ext_resource type="Texture2D" uid="uid://dyayv740p2m4x" path="res://Assets/UI/Sound_BTN.png" id="6_ryf15"]
+[ext_resource type="PackedScene" uid="uid://drft7x2u813w7" path="res://Scenes/sound_button.tscn" id="7_4vbiv"]
 [ext_resource type="Texture2D" uid="uid://c6s41nrso68j7" path="res://Assets/UI/You_Win/Window.png" id="8_ryf15"]
 [ext_resource type="Texture2D" uid="uid://c45gouj476prq" path="res://Assets/UI/Header.png" id="9_g0wmg"]
 [ext_resource type="Texture2D" uid="uid://c523madi7n7un" path="res://Assets/UI/You_Win/Play_BTN.png" id="10_g0wmg"]
@@ -118,15 +118,9 @@ texture_normal = ExtResource("5_smcll")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="SoundButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=945987000]
+[node name="SoundButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=902836750 instance=ExtResource("7_4vbiv")]
 custom_minimum_size = Vector2(50, 50)
-clip_contents = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.0
-texture_normal = ExtResource("6_ryf15")
-ignore_texture_size = true
-stretch_mode = 4
 
 [node name="LostGameContainer" type="CenterContainer" parent="." unique_id=72789010]
 visible = false
@@ -213,15 +207,9 @@ texture_normal = ExtResource("5_smcll")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="SoundButton" type="TextureButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=942825825]
+[node name="SoundButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=76206304 instance=ExtResource("7_4vbiv")]
 custom_minimum_size = Vector2(50, 50)
-clip_contents = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.0
-texture_normal = ExtResource("6_ryf15")
-ignore_texture_size = true
-stretch_mode = 4
 
 [node name="PauseGameContainer" type="CenterContainer" parent="." unique_id=1146439498]
 visible = false
@@ -306,15 +294,9 @@ texture_normal = ExtResource("5_smcll")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="SoundButton" type="TextureButton" parent="PauseGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=982912843]
+[node name="SoundButton" parent="PauseGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=1715439955 instance=ExtResource("7_4vbiv")]
 custom_minimum_size = Vector2(50, 50)
-clip_contents = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.0
-texture_normal = ExtResource("6_ryf15")
-ignore_texture_size = true
-stretch_mode = 4
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=260732958]
 custom_minimum_size = Vector2(50, 50)

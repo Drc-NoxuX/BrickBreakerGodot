@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cvei5qg25hjid" path="res://Scenes/death_zone.tscn" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://b0lfuaalyl0ep" path="res://Scenes/ui.tscn" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://wr38i06fvk3" path="res://Scripts/brick_spawner.gd" id="6_21xkr"]
-[ext_resource type="PackedScene" uid="uid://by8w0hwflqt6p" path="res://Scenes/main_menu.tscn" id="6_344ge"]
 [ext_resource type="PackedScene" uid="uid://bxgitqwn8awd" path="res://Scenes/brick.tscn" id="7_6bp64"]
+[ext_resource type="Script" uid="uid://csd7cbmasx2sj" path="res://Scripts/audio_manager.gd" id="8_hptm8"]
+[ext_resource type="AudioStream" uid="uid://cne0b5hgkw56h" path="res://Assets/Sounds/tinytunatunes_cozyexploration_crystalmountain_104bpm_novinyl.wav" id="8_ynf5e"]
+[ext_resource type="AudioStream" uid="uid://ym8sam1v2xul" path="res://Assets/Sounds/izafi-billiard-ball-hitting-sound-415279-edited.mp3" id="10_hptm8"]
 
 [node name="Node2D" type="Node2D" unique_id=797138471]
 
@@ -47,7 +49,6 @@ position = Vector2(6, 551)
 ui = NodePath("../UI")
 
 [node name="UI" parent="." unique_id=888177610 instance=ExtResource("5_kry3j")]
-menuScene = ExtResource("6_344ge")
 
 [node name="BrickSpawner" type="Node" parent="." unique_id=909626875 node_paths=PackedStringArray("spawnStart", "ui")]
 script = ExtResource("6_21xkr")
@@ -57,3 +58,17 @@ ui = NodePath("../UI")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=702006447]
 position = Vector2(-6, -500)
+
+[node name="AudioManager" type="Node" parent="." unique_id=86162421]
+script = ExtResource("8_hptm8")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="AudioManager" unique_id=2131528132]
+stream = ExtResource("8_ynf5e")
+volume_db = -20.0
+autoplay = true
+bus = &"BackgroundMusic"
+
+[node name="BallSound" type="AudioStreamPlayer" parent="AudioManager" unique_id=552516362]
+stream = ExtResource("10_hptm8")
+volume_db = -20.0
+bus = &"SFX"
