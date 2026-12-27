@@ -1,9 +1,10 @@
 extends CharacterBody2D
 
 class_name Ball
-const VELOCITY_LIMIT = 40
+const VELOCITY_LIMIT = 800
+const MAX_ANGLE = 60
 
-@export var ballSpeed = 20
+@export var ballSpeed : float = 400.0
 
 var speedUpFactor = 1.05
 var startPosition : Vector2
@@ -19,17 +20,15 @@ func _ready() -> void:
 	
 func startBall() :
 	position = startPosition
-	randomize()
+	velocity = Vector2.UP.rotated(deg_to_rad(randf_range(-45,45))) * ballSpeed
 	
-	#Make the ball move upward
-	velocity = Vector2(randf_range(-1,1), randf_range(-1,1)).normalized() * ballSpeed
 	
 func _physics_process(delta: float) -> void:
-	var collision = move_and_collide(velocity * ballSpeed * delta)
+	var collision = move_and_collide(velocity * delta)
 	if !collision:
 		return
 	var collider = collision.get_collider()
-	if collider is Brick or collider is Paddle :
+	if collider is Paddle :
 		ball_collision(collider)
 	else :
 		velocity = velocity.bounce(collision.get_normal())
@@ -38,25 +37,12 @@ func _physics_process(delta: float) -> void:
 		collider.decreaseLevel()
 
 func ball_collision(collider):
-	var ballWidth = collisionShape2d.shape.get_rect().size.x
-	var ballCenterX = position.x
-	var colliderWidth = collider.getWidth()
-	var colliderCenterX = collider.position.x
-	var velocityXY = velocity.length()
-	var collisionX = (ballCenterX - colliderCenterX) / (colliderWidth/2)
+	var offset = (global_position.x - collider.global_position.x) / (collider.getWidth() /2)
+	offset = clamp(offset, -1.0, 1.0)
 	
-	var newVelocity = Vector2.ZERO
-	newVelocity.x = velocityXY * collisionX
-	
-	if collider.get_rid() == lastCollId && collider is Brick:
-		newVelocity.x = newVelocity.rotated(deg_to_rad(randf_range(-45,45))).x * 10
-	else :
-		lastCollId = collider.get_rid()
-	
-	newVelocity.y = sqrt(absf(velocityXY * velocityXY - newVelocity.x * newVelocity.x)) * (-1 if velocity.y > 0 else 1)
-	var speedMultiplier = speedUpFactor if collider is Paddle else 1
-	
-	velocity = (newVelocity*speedMultiplier).limit_length(VELOCITY_LIMIT)
+	var speedUpMultiplier = speedUpFactor if collider is Paddle else 1
+	var speed = minf(velocity.length() * speedUpMultiplier, VELOCITY_LIMIT)
+	velocity = Vector2.UP.rotated(deg_to_rad(offset*MAX_ANGLE)) * speed
 		
 func reset_ball():
 	position = startPosition

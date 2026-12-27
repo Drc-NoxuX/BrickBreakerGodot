@@ -2,8 +2,10 @@ extends Node
 
 class_name BrickSpawner
 
-const COLUMNS = 18
-const ROWS = 15
+signal win_game
+
+const COLUMNS = 1
+const ROWS = 1
 
 @onready var ball: Ball = $"../Ball"
 
@@ -12,6 +14,8 @@ const ROWS = 15
 
 var margin : Vector2 = Vector2(8,8)
 var brickCount = 0
+
+@export var ui : UI
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -37,8 +41,11 @@ func spawn():
 			add_child(brick)
 			brick.set_level(randi_range(1, spritesLength))
 			brick.brick_destroyed.connect(on_brick_destroyed)
+			brickCount += 1
 
 func on_brick_destroyed():
 	brickCount -= 1
 	if brickCount == 0:
 		ball.reset_ball()
+		ui.showCanvas(false)
+		win_game.emit()

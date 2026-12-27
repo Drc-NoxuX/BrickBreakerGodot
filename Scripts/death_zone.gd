@@ -8,4 +8,4 @@ signal game_lost
 
 func _on_body_entered(body: Node2D) -> void:
 	game_lost.emit()
-	ui.showCanvas()
+	ui.showCanvas(true)

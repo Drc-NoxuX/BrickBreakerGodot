@@ -12,13 +12,16 @@ var hasBallStarted = false
 @onready var ball = $"../Ball" as Ball
 
 @export var deathZone : DeathZone
+@export var brickSpawner : BrickSpawner
+
 var canMove = false
 
 func _ready():
 	#Set the camera area
 	cameraRect = camera.get_viewport_rect()
 	halfWidth = collShape2D.shape.get_rect().size.x / 2 * scale.x
-	deathZone.game_lost.connect(on_game_lost)
+	deathZone.game_lost.connect(on_game_stop)
+	brickSpawner.win_game.connect(on_game_stop)
 	canMove = true
 
 func getWidth():
@@ -48,6 +51,6 @@ func _input(event: InputEvent) -> void:
 			ball.startBall()
 			hasBallStarted = true
 
-func on_game_lost():
+func on_game_stop():
 	if canMove:
 		canMove = false
