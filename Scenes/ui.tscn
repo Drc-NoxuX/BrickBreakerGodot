@@ -2,24 +2,131 @@
 
 [ext_resource type="Texture2D" uid="uid://dl5qxtl0srjmp" path="res://Assets/UI/You_Lose/Window.png" id="1_jxero"]
 [ext_resource type="Script" uid="uid://qviy3ddua8go" path="res://Scripts/ui.gd" id="1_smcll"]
+[ext_resource type="Texture2D" uid="uid://6tx8ahyiudr6" path="res://Assets/UI/You_Lose/Header.png" id="2_qdvrb"]
 [ext_resource type="Texture2D" uid="uid://m1xxunq7qi5a" path="res://Assets/UI/You_Lose/Replay_BTN.png" id="3_nf4gj"]
 [ext_resource type="Texture2D" uid="uid://dv6sgyr4hn6q0" path="res://Assets/UI/You_Win/Header.png" id="3_ryf15"]
 [ext_resource type="Texture2D" uid="uid://gc6sr708oadu" path="res://Assets/UI/Menu_BTN.png" id="4_m78vo"]
 [ext_resource type="Texture2D" uid="uid://dd2843g3itdb6" path="res://Assets/UI/Info_BTN.png" id="5_smcll"]
 [ext_resource type="Texture2D" uid="uid://dyayv740p2m4x" path="res://Assets/UI/Sound_BTN.png" id="6_ryf15"]
 [ext_resource type="Texture2D" uid="uid://c6s41nrso68j7" path="res://Assets/UI/You_Win/Window.png" id="8_ryf15"]
+[ext_resource type="Texture2D" uid="uid://c45gouj476prq" path="res://Assets/UI/Header.png" id="9_g0wmg"]
+[ext_resource type="Texture2D" uid="uid://c523madi7n7un" path="res://Assets/UI/You_Win/Play_BTN.png" id="10_g0wmg"]
+[ext_resource type="Texture2D" uid="uid://dvefs3xf5tfga" path="res://Assets/UI/Pause_BTN.png" id="10_nt8jn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6bp64"]
+texture = ExtResource("8_ryf15")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mmixe"]
+texture = ExtResource("3_ryf15")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjvhh"]
 texture = ExtResource("1_jxero")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8otyd"]
-texture = ExtResource("3_ryf15")
+texture = ExtResource("2_qdvrb")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6bp64"]
-texture = ExtResource("8_ryf15")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0wmg"]
+texture = ExtResource("9_g0wmg")
 
 [node name="UI" type="CanvasLayer" unique_id=888177610]
 script = ExtResource("1_smcll")
+
+[node name="WinGameContainer" type="CenterContainer" parent="." unique_id=2089465569]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="WinGameContainer" unique_id=1607438898]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6bp64")
+
+[node name="Panel" type="Panel" parent="WinGameContainer/Panel" unique_id=2002622462]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 57.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_mmixe")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinGameContainer/Panel" unique_id=1144961771]
+custom_minimum_size = Vector2(250, 250)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -369.0
+offset_right = 208.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Score" type="Label" parent="WinGameContainer/Panel/VBoxContainer" unique_id=1712051213]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Score"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="WinGameContainer/Panel/VBoxContainer" unique_id=1998482315]
+custom_minimum_size = Vector2(200, 50)
+propagate_maximum_size = false
+layout_mode = 2
+alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=919514863]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("3_nf4gj")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="HomeButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=101471510]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("4_m78vo")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="LinkButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=1463718220]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("5_smcll")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="SoundButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=945987000]
+custom_minimum_size = Vector2(50, 50)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+texture_normal = ExtResource("6_ryf15")
+ignore_texture_size = true
+stretch_mode = 4
 
 [node name="LostGameContainer" type="CenterContainer" parent="." unique_id=72789010]
 visible = false
@@ -30,16 +137,20 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="LostGameContainer" unique_id=1469108531]
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(500, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_jjvhh")
 
 [node name="Panel" type="Panel" parent="LostGameContainer/Panel" unique_id=942442897]
-layout_mode = 0
-offset_left = 29.0
-offset_top = 7.0
-offset_right = 271.0
-offset_bottom = 37.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_top = 16.0
+offset_right = 209.0
+offset_bottom = 57.0
+grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_8otyd")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="LostGameContainer/Panel" unique_id=2019047379]
@@ -51,19 +162,20 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -125.0
-offset_top = -253.0
-offset_right = 125.0
-offset_bottom = -3.0
+offset_left = -196.0
+offset_top = -369.0
+offset_right = 208.0
+offset_bottom = -119.0
 grow_horizontal = 2
 grow_vertical = 0
-alignment = 1
+theme_override_constants/separation = 100
 
 [node name="Score" type="Label" parent="LostGameContainer/Panel/VBoxContainer" unique_id=321051901]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
 text = "Score"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="LostGameContainer/Panel/VBoxContainer" unique_id=1369196448]
 custom_minimum_size = Vector2(200, 50)
@@ -81,7 +193,7 @@ texture_normal = ExtResource("3_nf4gj")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="HomeButton" type="TextureButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=1227564274]
+[node name="HomeButton" type="TextureButton" parent="LostGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=116706136]
 custom_minimum_size = Vector2(50, 50)
 clip_contents = true
 layout_mode = 2
@@ -111,27 +223,28 @@ texture_normal = ExtResource("6_ryf15")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="WinGameContainer" type="CenterContainer" parent="." unique_id=2089465569]
+[node name="PauseGameContainer" type="CenterContainer" parent="." unique_id=1146439498]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="WinGameContainer" unique_id=1607438898]
-custom_minimum_size = Vector2(300, 300)
+[node name="Panel" type="Panel" parent="PauseGameContainer" unique_id=637132445]
+custom_minimum_size = Vector2(500, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_6bp64")
 
-[node name="Panel" type="Panel" parent="WinGameContainer/Panel" unique_id=2002622462]
+[node name="Panel" type="Panel" parent="PauseGameContainer/Panel" unique_id=1506874401]
 layout_mode = 0
-offset_left = 29.0
-offset_top = 7.0
-offset_right = 271.0
-offset_bottom = 37.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_8otyd")
+offset_left = 58.0
+offset_top = 16.0
+offset_right = 459.0
+offset_bottom = 57.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g0wmg")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="WinGameContainer/Panel" unique_id=1144961771]
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseGameContainer/Panel" unique_id=1209080951]
 custom_minimum_size = Vector2(250, 250)
 propagate_maximum_size = false
 layout_mode = 1
@@ -140,37 +253,40 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -125.0
-offset_top = -253.0
-offset_right = 125.0
-offset_bottom = -3.0
+offset_left = -196.0
+offset_top = -369.0
+offset_right = 208.0
+offset_bottom = -119.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Score" type="Label" parent="WinGameContainer/Panel/VBoxContainer" unique_id=1712051213]
+[node name="Score" type="Label" parent="PauseGameContainer/Panel/VBoxContainer" unique_id=821513793]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
 text = "Score"
+horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="WinGameContainer/Panel/VBoxContainer" unique_id=1998482315]
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseGameContainer/Panel/VBoxContainer" unique_id=1105722491]
 custom_minimum_size = Vector2(200, 50)
 propagate_maximum_size = false
 layout_mode = 2
 alignment = 1
 
-[node name="RestartButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=919514863]
+[node name="ReturnButton" type="TextureButton" parent="PauseGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=861221495]
 custom_minimum_size = Vector2(50, 50)
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.0
-texture_normal = ExtResource("3_nf4gj")
+texture_normal = ExtResource("10_g0wmg")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="HomeButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=28377602]
+[node name="HomeButton" type="TextureButton" parent="PauseGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=1497374974]
 custom_minimum_size = Vector2(50, 50)
 clip_contents = true
 layout_mode = 2
@@ -180,7 +296,7 @@ texture_normal = ExtResource("4_m78vo")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="LinkButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=374344972]
+[node name="LinkButton" type="TextureButton" parent="PauseGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=1036708118]
 custom_minimum_size = Vector2(50, 50)
 clip_contents = true
 layout_mode = 2
@@ -190,7 +306,7 @@ texture_normal = ExtResource("5_smcll")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="SoundButton" type="TextureButton" parent="WinGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=945987000]
+[node name="SoundButton" type="TextureButton" parent="PauseGameContainer/Panel/VBoxContainer/HBoxContainer" unique_id=982912843]
 custom_minimum_size = Vector2(50, 50)
 clip_contents = true
 layout_mode = 2
@@ -200,5 +316,33 @@ texture_normal = ExtResource("6_ryf15")
 ignore_texture_size = true
 stretch_mode = 4
 
-[connection signal="pressed" from="LostGameContainer/Panel/VBoxContainer/HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=260732958]
+custom_minimum_size = Vector2(50, 50)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -115.0
+offset_top = 35.0
+offset_right = -35.0
+offset_bottom = 112.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PauseButton" type="TextureButton" parent="MarginContainer" unique_id=463222326]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("10_nt8jn")
+ignore_texture_size = true
+stretch_mode = 4
+
 [connection signal="pressed" from="WinGameContainer/Panel/VBoxContainer/HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="WinGameContainer/Panel/VBoxContainer/HBoxContainer/HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="WinGameContainer/Panel/VBoxContainer/HBoxContainer/LinkButton" to="." method="_on_link_button_pressed"]
+[connection signal="pressed" from="LostGameContainer/Panel/VBoxContainer/HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="LostGameContainer/Panel/VBoxContainer/HBoxContainer/HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="LostGameContainer/Panel/VBoxContainer/HBoxContainer/LinkButton" to="." method="_on_link_button_pressed"]
+[connection signal="pressed" from="PauseGameContainer/Panel/VBoxContainer/HBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="PauseGameContainer/Panel/VBoxContainer/HBoxContainer/HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="PauseGameContainer/Panel/VBoxContainer/HBoxContainer/LinkButton" to="." method="_on_link_button_pressed"]
+[connection signal="pressed" from="MarginContainer/PauseButton" to="." method="_on_pause_button_pressed"]

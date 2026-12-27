@@ -20,8 +20,10 @@ func _ready():
 	#Set the camera area
 	cameraRect = camera.get_viewport_rect()
 	halfWidth = collShape2D.shape.get_rect().size.x / 2 * scale.x
-	deathZone.game_lost.connect(on_game_stop)
-	brickSpawner.win_game.connect(on_game_stop)
+	deathZone.game_lost.connect(on_game_change)
+	brickSpawner.win_game.connect(on_game_change)
+	brickSpawner.pause_game.connect(on_game_change)
+	brickSpawner.restart.connect(on_game_change)
 	canMove = true
 
 func getWidth():
@@ -47,10 +49,10 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		if !hasBallStarted :
+		if !hasBallStarted && canMove:
 			ball.startBall()
 			hasBallStarted = true
 
-func on_game_stop():
-	if canMove:
-		canMove = false
+func on_game_change():
+	canMove = !canMove
+	hasBallStarted = false

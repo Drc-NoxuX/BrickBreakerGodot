@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://be3mln4ys243g"]
+
+[ext_resource type="Script" uid="uid://bub0olql3qjoe" path="res://Scripts/credit.gd" id="1_8u2iu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8u2iu"]
+bg_color = Color(0.25490198, 0.36078432, 0.59607846, 1)
+
+[sub_resource type="GDScript" id="GDScript_gnmox"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Credit" type="Control" unique_id=594675836]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8u2iu")
+
+[node name="Panel" type="Panel" parent="." unique_id=450803517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8u2iu")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=728013664]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -582.49994
+offset_top = -84.0
+offset_right = 582.49994
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Still not an UI designer but those people deserves credit
+
+UI : https://craftpix.net/freebies/free-space-shooter-game-gui/
+Game : https://jamiecross.itch.io/breakout-brick-breaker-game-tile-set-free"
+fit_content = true
+
+[node name="Home" type="Button" parent="." unique_id=128097950]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 154.0
+offset_top = -297.0
+offset_right = 277.0
+offset_bottom = -248.0
+grow_vertical = 0
+text = "Home"
+script = SubResource("GDScript_gnmox")
+
+[connection signal="pressed" from="Home" to="." method="_on_home_pressed"]

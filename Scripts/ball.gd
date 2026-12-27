@@ -11,12 +11,15 @@ var startPosition : Vector2
 
 @export var deathZone : DeathZone
 @onready var collisionShape2d: CollisionShape2D = $CollisionShape2D
+@export var brickSpawner : BrickSpawner
 
 var lastCollId
+var shouldUpgradeSpeed = false
 
 func _ready() -> void:
 	startPosition = position
 	deathZone.game_lost.connect(on_game_lost)
+	brickSpawner.score_upgrade.connect(upgradeSpeed)
 	
 func startBall() :
 	position = startPosition
@@ -37,16 +40,27 @@ func _physics_process(delta: float) -> void:
 		collider.decreaseLevel()
 
 func ball_collision(collider):
-	var offset = (global_position.x - collider.global_position.x) / (collider.getWidth() /2)
-	offset = clamp(offset, -1.0, 1.0)
+	var velocityXY = velocity.length()
+	if shouldUpgradeSpeed:
+		velocityXY = minf(velocityXY * speedUpFactor, VELOCITY_LIMIT)
+		shouldUpgradeSpeed = false
 	
-	var speedUpMultiplier = speedUpFactor if collider is Paddle else 1
-	var speed = minf(velocity.length() * speedUpMultiplier, VELOCITY_LIMIT)
-	velocity = Vector2.UP.rotated(deg_to_rad(offset*MAX_ANGLE)) * speed
+	var collisionX = (global_position.x - collider.global_position.x) / (collider.getWidth() / 2)
+	collisionX = clampf(collisionX, -0.85, 0.85)
+	
+	var newVelocity = Vector2.ZERO
+	newVelocity.x = velocityXY * collisionX
+	newVelocity.y = sqrt(velocityXY * velocityXY - newVelocity.x * newVelocity.x) * (-1 if velocity.y > 0 else 1)
+	
+	velocity = newVelocity
 		
 func reset_ball():
 	position = startPosition
 	velocity = Vector2.ZERO
+	shouldUpgradeSpeed = false
 
 func on_game_lost():
 	reset_ball()
+
+func upgradeSpeed():
+	shouldUpgradeSpeed = true
